@@ -1,20 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using SQLite;
+namespace Catalogo3.Models;
 
-namespace Catalogo3.Models
+[Table("Productos")]
+public class Producto
 {
-    public class Producto
+    [PrimaryKey, AutoIncrement]
+    public int Id { get; set; }
+    public string Nombre { get; set; } = "";
+    public string Descripcion { get; set; } = "";
+    // Guardamos centavos en un entero para evitar redondeos en SQLite.
+    public long PrecioCentavos { get; set; }
+
+   
+
+[Ignore]
+    public decimal Precio
     {
-        public string Nombre { get; set; } = "";
-        public string Descripcion { get; set; } = "";
-        public decimal Precio { get; set; }
-
-        public string Detalle { get; set; } = "";
-
-        public string Foto { get; set; } = "";
-
+        get => PrecioCentavos / 100m;
+        set => PrecioCentavos = (long)(value * 100m);
     }
+    public string Detalle { get; set; } = "";
+    // Nombre de una imagen incluida en Resources/Images.
+    public string Foto { get; set; } = "";
 }

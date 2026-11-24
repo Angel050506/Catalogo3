@@ -1,29 +1,29 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:models="clr-namespace:Catalogo3.Models"
-    xmlns:vm="clr-namespace:Catalogo3.ViewModel"
-    x:Class="Catalogo3.MainPage"
-    x:DataType="vm:CatalogoViewModel"
-    Title="Catálogo">
-
-    <Grid Padding="16" RowDefinitions="Auto,*" RowSpacing="12">
-
+<ContentPage 
+ xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+ xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ xmlns:models="clr-namespace:Catalogo3.Models"
+ xmlns:vm="clr-namespace:Catalogo3.ViewModels"
+ x:Class="Catalogo3.MainPage"
+ x:DataType="vm:CatalogoViewModel"
+ Title="Catálogo">
+    <Grid Padding="16" RowDefinitions="Auto,Auto,*" RowSpacing="12">
         <Label Text="Catálogo de productos"
-               FontSize="24" FontAttributes="Bold" />
-
-        <CollectionView Grid.Row="1"
+                FontSize="24" FontAttributes="Bold" />
+        <Button Grid.Row="1" Text="+ Agregar producto" Clicked="AlAgregarProducto" />
+        <CollectionView Grid.Row="2"
                         ItemsSource="{Binding Productos}"
                         SelectionMode="Single"
                         SelectionChanged="AlSeleccionarProducto">
-
+            <CollectionView.EmptyView>
+                <Label Text="No hay productos para mostrar." Margin="0,12" />
+            </CollectionView.EmptyView>
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout Orientation="Vertical"
                                    ItemSpacing="12" />
             </CollectionView.ItemsLayout>
-
             <CollectionView.ItemTemplate>
+                <!-- El contexto de cada tarjeta es un Producto. -->
                 <DataTemplate x:DataType="models:Producto">
                     <Border Stroke="#878787" StrokeThickness="1"
                             StrokeShape="RoundRectangle 14"
@@ -39,12 +39,12 @@
                             <Label Text="{Binding Descripcion}"
                                    LineBreakMode="WordWrap" />
                             <Label Text="{Binding Precio,
-                                          StringFormat='MX$ {0:F2}'}"
+                                   StringFormat='MX$ {0:F2}'}"
                                    FontAttributes="Bold" />
                         </VerticalStackLayout>
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
-        </CollectionView>
+        </CollectionView >
     </Grid>
 </ContentPage>
