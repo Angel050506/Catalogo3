@@ -29,7 +29,7 @@
                             StrokeShape="RoundRectangle 14"
                             Padding="12">
                         <VerticalStackLayout Spacing="6">
-                            <Image Source="{Binding Foto}"
+                            <Image Source="{Binding FotoVisible}"
                                    HeightRequest="145"
                                    Aspect="AspectFill"
                                    SemanticProperties.Description="{Binding Nombre}" />
